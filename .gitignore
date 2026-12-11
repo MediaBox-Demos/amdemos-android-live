@@ -6,13 +6,14 @@
 log/
 *.log
 .DS_Store
-build/
+/build
 /captures
 .externalNativeBuild
 .cxx
 *.project
 *.settings/
 *.classpath
+AndroidThirdParty/
 out/
 AlivcLivePusher_Demo_Android/
 outZip/

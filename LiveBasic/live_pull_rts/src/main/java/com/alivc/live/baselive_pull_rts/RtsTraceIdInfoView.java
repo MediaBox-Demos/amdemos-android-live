@@ -24,6 +24,7 @@ public class RtsTraceIdInfoView extends ConstraintLayout {
     private TextView mTraceIdTextView;
     private TextView mCopyTextView;
     private TextView mCancelTextView;
+    private TextView mPlayTimeConsume;
     private AUILiveDialog mAUILiveDialog;
     private final ClipboardManager mClipboardManager;
     private String mUrl;
@@ -53,6 +54,7 @@ public class RtsTraceIdInfoView extends ConstraintLayout {
         mTraceIdTextView = inflate.findViewById(R.id.tv_trace_id);
         mCopyTextView = inflate.findViewById(R.id.tv_copy);
         mCancelTextView = inflate.findViewById(R.id.tv_cancel);
+        mPlayTimeConsume = inflate.findViewById(R.id.tv_player_play_time_consume);
     }
 
     private void initListener() {
@@ -81,6 +83,10 @@ public class RtsTraceIdInfoView extends ConstraintLayout {
         }
         this.mTraceId = traceId;
         mAUILiveDialog.show();
+    }
+
+    public void setPlayTimeConsume(long renderTimeConsume, long prepareDoneTimeConsume){
+        mPlayTimeConsume.setText("PrepareDoneCost：" + prepareDoneTimeConsume +"ms" + "\nRenderStartCost：" + renderTimeConsume +"ms");
     }
 
     public void setUrl(String url) {

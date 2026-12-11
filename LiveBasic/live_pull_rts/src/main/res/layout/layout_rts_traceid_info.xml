@@ -54,6 +54,18 @@
         app:layout_constraintStart_toStartOf="@id/tv_tips"
         app:layout_constraintTop_toBottomOf="@id/tv_trace_id" />
 
+    <TextView
+        android:id="@+id/tv_player_play_time_consume"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="0dp"
+        android:text=""
+        android:textColor="#C4CBCC"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/view_horizontal_line"
+        app:layout_constraintStart_toStartOf="@id/tv_tips"
+        app:layout_constraintTop_toBottomOf="@id/tv_copy" />
+
     <View
         android:id="@+id/view_horizontal_line"
         android:layout_width="match_parent"

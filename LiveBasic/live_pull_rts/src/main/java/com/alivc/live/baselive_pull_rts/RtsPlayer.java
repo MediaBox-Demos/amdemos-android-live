@@ -18,7 +18,7 @@ import com.alivc.live.commonbiz.BuildConfig;
 public class RtsPlayer {
 
     static {
-        if(BuildConfig.MTL_BUILD_FOR_AIO) {
+        if (BuildConfig.MTL_BUILD_FOR_AIO) {
             System.loadLibrary("all_in_one");
         } else {
             System.loadLibrary("RtsSDK");
@@ -32,6 +32,28 @@ public class RtsPlayer {
     private RtsPlayerListener mRtsPlayerListener;
     private int mCurrentPlayerState;
     private boolean mEnableRetry = true;
+
+    private long mPrepareStartTime = 0L;
+
+    private long mRenderStartTimeConsume;
+
+    private long mPrepareDoneTimeConsume;
+
+    public long getRenderStartTimeConsume() {
+        return mRenderStartTimeConsume;
+    }
+
+    public void setRenderStartTimeConsume(long mRenderStartTimeConsume) {
+        this.mRenderStartTimeConsume = mRenderStartTimeConsume;
+    }
+
+    public long getPrepareDoneTimeConsume() {
+        return mPrepareDoneTimeConsume;
+    }
+
+    public void setPrepareDoneTimeConsume(long mPrepareDoneTimeConsume) {
+        this.mPrepareDoneTimeConsume = mPrepareDoneTimeConsume;
+    }
 
     public RtsPlayer(Context context) {
         //开启日志
@@ -48,6 +70,14 @@ public class RtsPlayer {
             }
         });
 
+        mRtsAliPlayer.setOnPreparedListener(new IPlayer.OnPreparedListener() {
+            @Override
+            public void onPrepared() {
+                mPrepareDoneTimeConsume = System.currentTimeMillis() - mPrepareStartTime;
+                setPrepareDoneTimeConsume(mPrepareDoneTimeConsume);
+            }
+        });
+
         mRtsAliPlayer.setOnStateChangedListener((newState) -> {
             mCurrentPlayerState = newState;
         });
@@ -55,6 +85,8 @@ public class RtsPlayer {
         mRtsAliPlayer.setOnRenderingStartListener(() -> {
             if (mRtsPlayerListener != null) {
                 mRtsPlayerListener.onFirstFrameRender();
+                mRenderStartTimeConsume = System.currentTimeMillis() - mPrepareStartTime;
+                setRenderStartTimeConsume(mRenderStartTimeConsume);
             }
         });
 
@@ -99,6 +131,7 @@ public class RtsPlayer {
      */
     public void prepare() {
         mRtsAliPlayer.prepare();
+        mPrepareStartTime = System.currentTimeMillis();
     }
 
     public void surfaceChanged() {
@@ -275,5 +308,4 @@ public class RtsPlayer {
             this.code = code;
         }
     }
-
 }

@@ -149,11 +149,6 @@ public class LivePushFragment extends Fragment {
 
     private PushMusicBottomSheetLive mMusicDialog = null;
 
-    private String mAuthString = "?auth_key=%1$d-%2$d-%3$d-%4$s";
-    private String mMd5String = "%1$s-%2$d-%3$d-%4$d-%5$s";
-    private String mTempUrl = null;
-    private String mAuthTime = "";
-    private String mPrivacyKey = "";
     private TextView mStatusTV;
     private LinearLayout mActionBar;
     Vector<Integer> mDynamicals = new Vector<>();
@@ -1311,18 +1306,6 @@ public class LivePushFragment extends Fragment {
         } else {
             return "";
         }
-    }
-
-    private String getAuthString(String time) {
-        if (!time.isEmpty() && !mPrivacyKey.isEmpty()) {
-            long tempTime = (System.currentTimeMillis() + Integer.valueOf(time)) / 1000;
-            String tempprivacyKey = String.format(mMd5String, getUri(mPushUrl), tempTime, 0, 0, mPrivacyKey);
-            String auth = String.format(mAuthString, tempTime, 0, 0, getMD5(tempprivacyKey));
-            mTempUrl = mPushUrl + auth;
-        } else {
-            mTempUrl = mPushUrl;
-        }
-        return mTempUrl;
     }
 
     public boolean isBGMPlaying() {

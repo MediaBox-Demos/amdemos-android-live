@@ -91,7 +91,7 @@
             android:value="MoCTfuQ391Z01mNqG8f8786e23c8a457a8ff8d5faedc1040c" />
         <meta-data
             android:name="com.aliyun.alivc_license.licensefile"
-            android:value="assets/alivc_resource/AliVideoCert-com_aliyun_AlivcLivePusherDemo-20220507171545.crt" />
+            android:value="assets/license.crt" />
     </application>
 
 </manifest>

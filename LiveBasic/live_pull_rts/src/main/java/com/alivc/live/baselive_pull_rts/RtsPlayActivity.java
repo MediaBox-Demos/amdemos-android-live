@@ -124,6 +124,7 @@ public class RtsPlayActivity extends AppCompatActivity {
         if (mRtsPlayer != null) {
             rtsTraceIdInfoView.setTraceId(mRtsPlayer.getTraceId());
             rtsTraceIdInfoView.setUrl(mRtsPlayer.getUrl());
+            rtsTraceIdInfoView.setPlayTimeConsume(mRtsPlayer.getRenderStartTimeConsume(), mRtsPlayer.getPrepareDoneTimeConsume());
         }
     }
 
